@@ -6,22 +6,25 @@ Install Wazuh and connect endpoints so I can monitor and detect events.
 ## Lab Environment
 | Machine | OS | Role |
 |---------|----|------|
-| VM 1 | Ubuntu [version] | [Wazuh server / agent] |
-| VM 2 | Windows [version] | [Wazuh agent] |
+| VM 1 | Wazuh OVA v4.14.4 | Wazuh server + dashboard |
+| VM 2 | Windows 10 | Monitored endpoint (Wazuh agent) |
+| VM 3 | Ubuntu 25.04.1 | Monitored endpoint (Wazuh agent) |
+| VM 4 | Kali Linux 6.19.14+kali-amd64 | Attacker machine |
 
-Hypervisor: [VirtualBox/VMware]
-Network: [NAT / host-only / bridged]
+Hypervisor: VirtualBox
+Network: bridged
 
 ## Installation: Ubuntu
 1. Updated the system
-2. Ran the Wazuh install command: `[paste command you used]`
+2. Ran the Wazuh install command: curl -sO https://packages.wazuh.com/4.14/wazuh-install.sh && sudo bash ./wazuh-install.sh -a
 3. Saved the dashboard credentials
-4. Logged into the dashboard at `https://[ip]`
+4. Logged into the dashboard at `https://10.0.2.15`
 
 ## Installation: Windows
-1. Downloaded the Wazuh agent installer
-2. Installed it and set the manager IP to `[server-ip]`
-3. Started the Wazuh service
+1. Downloaded the Wazuh server Wazuh OVA, setup the credentials and save the ip address.
+2. On the windows VM, i ran this command: curl.exe -so wazuh-agent-4.14.11-1.msi https://packages.wazuh.com/4.x/windows/wazuh-agent-4.14.11-1.msi
+ msiexec.exe /i wazuh-agent-4.14.11-1.msi /q WAZUH_MANAGER="10.100.100.101"
+3. Started the Wazuh service using command: NET START WazuhSvc
 
 ## Verification
 - Both agents show as **Active** in the dashboard
